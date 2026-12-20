@@ -214,6 +214,8 @@
   .week-day-label .wd-date{font-size:11px;color:var(--ink-faint);font-weight:600;}
   .week-day-row.today .wd-name{color:var(--ever-green-deep);}
   .week-day-row.today .wd-date{color:var(--ever-green-deep);}
+  .week-day-row.holiday .wd-name,.week-day-row.holiday .wd-date{color:var(--holiday);}
+  .week-day-label .wd-holiday{font-size:11px;font-weight:800;color:var(--holiday);margin-top:2px;line-height:1.25;word-break:keep-all;}
   .today-tag{display:inline-block;font-size:9px;font-weight:800;color:#fff;background:var(--ever-green);
     border-radius:4px;padding:1px 5px;margin-top:3px;}
   .week-day-tasks{flex:1;min-width:0;display:flex;flex-direction:column;}
@@ -389,6 +391,7 @@
     .task-tooltip{display:none !important;}
     .week-day-row{gap:10px;}
     .week-day-label{width:54px;}
+    .week-day-label .wd-holiday{font-size:10px;}
     .wtr-oneline{flex-wrap:wrap;row-gap:2px;}
     .wtr-meta-inline{margin-left:0;}
     .modal-overlay{padding:6px;align-items:flex-start;overflow-y:auto;}
@@ -2177,11 +2180,13 @@ window.addEventListener("load", function(){
       var iso = toISO(d);
       var dayTasks = sortTasksByTime(tasksOnDate(iso));
       var isToday = isSameDay(d,today);
+      var wHoliday = getHoliday(iso);
 
       var row = document.createElement("div");
-      row.className = "week-day-row" + (isToday ? " today" : "");
+      row.className = "week-day-row" + (isToday ? " today" : "") + (wHoliday ? " holiday" : "");
 
       var labelHtml = '<div class="week-day-label"><div class="wd-name">'+DOW[i]+'</div><div class="wd-date">'+(d.getMonth()+1)+'/'+d.getDate()+'</div>' +
+        (wHoliday ? '<div class="wd-holiday">'+escapeHtml(wHoliday)+'</div>' : '') +
         (isToday ? '<div class="today-tag">오늘</div>' : '') + '</div>';
 
       var tasksHtml = '<div class="week-day-tasks">';
